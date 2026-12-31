@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
+import json5
 
 ROOT = Path(__file__).resolve().parents[1]
 SEEN_FILE = ROOT / "data" / "seen.json"
@@ -60,7 +61,7 @@ def read_updates():
     match = re.search(r"window\.JOB_UPDATES\s*=\s*(\[.*?\])\s*;", source, re.S)
     if not match:
         raise RuntimeError("Could not safely read window.JOB_UPDATES in updates.js; no changes made.")
-    data = json.loads(match.group(1))
+    data = json5.loads(match.group(1))
     if not isinstance(data, list):
         raise RuntimeError("window.JOB_UPDATES is not a list; no changes made.")
     return data
